@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math in jQuery</title>
+
+    <!-- jQuery Library (IMPORTANT NI) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body{
+            font-family: Arial;
+            padding:40px;
+        }
+
+        input, select, button{
+            padding:5px;
+            margin:5px;
+        }
+
+        #result{
+            margin-top:10px;
+            font-size:18px;
+            font-weight:bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Math in jQuery</h2>
+
+First Number:
+<input type="number" id="num1">
+
+<select id="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">*</option>
+    <option value="/">/</option>
+</select>
+
+Second Number:
+<input type="number" id="num2">
+
+<br>
+
+<button id="solveBtn">Solve</button>
+
+<div id="result"></div>
+
+<script>
+
+$(document).ready(function(){
+
+    $("#solveBtn").click(function(){
+
+        let n1 = $("#num1").val();
+        let n2 = $("#num2").val();
+        let op = $("#operator").val();
+
+        if(n1 === "" || n2 === ""){
+            $("#result").text("");
+            return;
+        }
+
+        n1 = parseFloat(n1);
+        n2 = parseFloat(n2);
+
+        let answer;
+
+        if(op == "+")
+            answer = n1 + n2;
+        else if(op == "-")
+            answer = n1 - n2;
+        else if(op == "*")
+            answer = n1 * n2;
+        else if(op == "/"){
+            if(n2 == 0){
+                $("#result").text("Cannot divide by zero");
+                return;
+            }
+            answer = n1 / n2;
+        }
+
+        $("#result").text("Result: " + answer);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+
